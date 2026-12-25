@@ -1,4 +1,4 @@
-﻿namespace Colloquium
+namespace Colloquium
 {
     partial class Main
     {
@@ -43,16 +43,19 @@
             textBoxExitH = new TextBox();
             label3 = new Label();
             label4 = new Label();
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
-            radioButton3 = new RadioButton();
-            radioButton4 = new RadioButton();
-            radioButton5 = new RadioButton();
-            radioButton6 = new RadioButton();
-            listBox1 = new ListBox();
-            label5 = new Label();
-            label6 = new Label();
+            panelSort = new Panel();
+            panelFilter = new Panel();
+            radioButtonNum = new RadioButton();
+            radioButtonTime = new RadioButton();
+            radioButtonAll = new RadioButton();
+            radioButtonPark = new RadioButton();
+            radioButtonQuit = new RadioButton();
+            listBoxCars = new ListBox();
+            labelCarsCount = new Label();
+            labelProfit = new Label();
             menuStrip1.SuspendLayout();
+            panelSort.SuspendLayout();
+            panelFilter.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -81,7 +84,7 @@
             // 
             labelCarNum.AutoSize = true;
             labelCarNum.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            labelCarNum.Location = new Point(12, 28);
+            labelCarNum.Location = new Point(13, 28);
             labelCarNum.Name = "labelCarNum";
             labelCarNum.Size = new Size(124, 20);
             labelCarNum.TabIndex = 1;
@@ -116,6 +119,7 @@
             buttonEnter.TabIndex = 5;
             buttonEnter.Text = "Въезд";
             buttonEnter.UseVisualStyleBackColor = true;
+            buttonEnter.Click += buttonEnter_Click;
             // 
             // label1
             // 
@@ -143,7 +147,7 @@
             buttonExit.TabIndex = 9;
             buttonExit.Text = "Выезд";
             buttonExit.UseVisualStyleBackColor = true;
-            buttonExit.Click += button1_Click;
+            buttonExit.Click += buttonExit_Click;
             // 
             // textBoxExitM
             // 
@@ -179,114 +183,118 @@
             label4.TabIndex = 12;
             label4.Text = "Выезд (чч:мм):";
             // 
-            // radioButton1
+            // panelSort
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(13, 98);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(107, 24);
-            radioButton1.TabIndex = 13;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "По номеру";
-            radioButton1.UseVisualStyleBackColor = true;
+            panelSort.Location = new Point(5, 92);
+            panelSort.Name = "panelSort";
+            panelSort.Size = new Size(240, 34);
+            panelSort.TabIndex = 13;
             // 
-            // radioButton2
+            // panelFilter
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(126, 98);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(116, 24);
-            radioButton2.TabIndex = 14;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "По времени";
-            radioButton2.UseVisualStyleBackColor = true;
+            panelFilter.Location = new Point(245, 92);
+            panelFilter.Name = "panelFilter";
+            panelFilter.Size = new Size(265, 34);
+            panelFilter.TabIndex = 14;
             // 
-            // radioButton3
+            // radioButtonNum
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(247, 98);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(116, 24);
-            radioButton3.TabIndex = 15;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "По времени";
-            radioButton3.UseVisualStyleBackColor = true;
+            radioButtonNum.AutoSize = true;
+            radioButtonNum.Location = new Point(8, 6);
+            radioButtonNum.Name = "radioButtonNum";
+            radioButtonNum.Size = new Size(107, 24);
+            radioButtonNum.TabIndex = 13;
+            radioButtonNum.TabStop = true;
+            radioButtonNum.Text = "По номеру";
+            radioButtonNum.UseVisualStyleBackColor = true;
             // 
-            // radioButton4
+            // radioButtonTime
             // 
-            radioButton4.AutoSize = true;
-            radioButton4.Location = new Point(369, 98);
-            radioButton4.Name = "radioButton4";
-            radioButton4.Size = new Size(54, 24);
-            radioButton4.TabIndex = 16;
-            radioButton4.TabStop = true;
-            radioButton4.Text = "Все";
-            radioButton4.UseVisualStyleBackColor = true;
+            radioButtonTime.AutoSize = true;
+            radioButtonTime.Location = new Point(121, 6);
+            radioButtonTime.Name = "radioButtonTime";
+            radioButtonTime.Size = new Size(116, 24);
+            radioButtonTime.TabIndex = 14;
+            radioButtonTime.TabStop = true;
+            radioButtonTime.Text = "По времени";
+            radioButtonTime.UseVisualStyleBackColor = true;
             // 
-            // radioButton5
+            // radioButtonAll
             // 
-            radioButton5.AutoSize = true;
-            radioButton5.Location = new Point(429, 98);
-            radioButton5.Name = "radioButton5";
-            radioButton5.Size = new Size(107, 24);
-            radioButton5.TabIndex = 17;
-            radioButton5.TabStop = true;
-            radioButton5.Text = "На стоянке";
-            radioButton5.UseVisualStyleBackColor = true;
+            radioButtonAll.AutoSize = true;
+            radioButtonAll.Location = new Point(4, 6);
+            radioButtonAll.Name = "radioButtonAll";
+            radioButtonAll.Size = new Size(54, 24);
+            radioButtonAll.TabIndex = 16;
+            radioButtonAll.TabStop = true;
+            radioButtonAll.Text = "Все";
+            radioButtonAll.UseVisualStyleBackColor = true;
             // 
-            // radioButton6
+            // radioButtonPark
             // 
-            radioButton6.AutoSize = true;
-            radioButton6.Location = new Point(542, 98);
-            radioButton6.Name = "radioButton6";
-            radioButton6.Size = new Size(79, 24);
-            radioButton6.TabIndex = 18;
-            radioButton6.TabStop = true;
-            radioButton6.Text = "Уехали";
-            radioButton6.UseVisualStyleBackColor = true;
+            radioButtonPark.AutoSize = true;
+            radioButtonPark.Location = new Point(64, 6);
+            radioButtonPark.Name = "radioButtonPark";
+            radioButtonPark.Size = new Size(107, 24);
+            radioButtonPark.TabIndex = 17;
+            radioButtonPark.TabStop = true;
+            radioButtonPark.Text = "На стоянке";
+            radioButtonPark.UseVisualStyleBackColor = true;
             // 
-            // listBox1
+            // radioButtonQuit
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(12, 128);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(776, 364);
-            listBox1.TabIndex = 19;
+            radioButtonQuit.AutoSize = true;
+            radioButtonQuit.Location = new Point(177, 6);
+            radioButtonQuit.Name = "radioButtonQuit";
+            radioButtonQuit.Size = new Size(79, 24);
+            radioButtonQuit.TabIndex = 18;
+            radioButtonQuit.TabStop = true;
+            radioButtonQuit.Text = "Уехали";
+            radioButtonQuit.UseVisualStyleBackColor = true;
             // 
-            // label5
+            // listBoxCars
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label5.Location = new Point(13, 508);
-            label5.Name = "label5";
-            label5.Size = new Size(106, 20);
-            label5.TabIndex = 20;
-            label5.Text = "На стоянке: 0";
+            listBoxCars.FormattingEnabled = true;
+            listBoxCars.Location = new Point(12, 128);
+            listBoxCars.Name = "listBoxCars";
+            listBoxCars.Size = new Size(776, 364);
+            listBoxCars.TabIndex = 19;
             // 
-            // label6
+            // labelCarsCount
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Bold);
-            label6.Location = new Point(162, 508);
-            label6.Name = "label6";
-            label6.Size = new Size(94, 18);
-            label6.TabIndex = 21;
-            label6.Text = "Выручка: 0";
+            labelCarsCount.AutoSize = true;
+            labelCarsCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            labelCarsCount.Location = new Point(13, 508);
+            labelCarsCount.Name = "labelCarsCount";
+            labelCarsCount.Size = new Size(106, 20);
+            labelCarsCount.TabIndex = 20;
+            labelCarsCount.Text = "На стоянке: 0";
+            // 
+            // labelProfit
+            // 
+            labelProfit.AutoSize = true;
+            labelProfit.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Bold);
+            labelProfit.Location = new Point(162, 508);
+            labelProfit.Name = "labelProfit";
+            labelProfit.Size = new Size(94, 18);
+            labelProfit.TabIndex = 21;
+            labelProfit.Text = "Выручка: 0";
             // 
             // Main
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 550);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(listBox1);
-            Controls.Add(radioButton6);
-            Controls.Add(radioButton5);
-            Controls.Add(radioButton4);
-            Controls.Add(radioButton3);
-            Controls.Add(radioButton2);
-            Controls.Add(radioButton1);
+            panelSort.Controls.Add(radioButtonNum);
+            panelSort.Controls.Add(radioButtonTime);
+            panelFilter.Controls.Add(radioButtonAll);
+            panelFilter.Controls.Add(radioButtonPark);
+            panelFilter.Controls.Add(radioButtonQuit);
+            Controls.Add(labelProfit);
+            Controls.Add(labelCarsCount);
+            Controls.Add(listBoxCars);
+            Controls.Add(panelFilter);
+            Controls.Add(panelSort);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -300,11 +308,18 @@
             Controls.Add(textBoxCarNum);
             Controls.Add(labelCarNum);
             Controls.Add(menuStrip1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MainMenuStrip = menuStrip1;
+            MaximizeBox = false;
             Name = "Main";
             Text = "Автостоянка";
+            Load += Main_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            panelSort.ResumeLayout(false);
+            panelSort.PerformLayout();
+            panelFilter.ResumeLayout(false);
+            panelFilter.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -326,14 +341,15 @@
         private TextBox textBoxExitH;
         private Label label3;
         private Label label4;
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
-        private RadioButton radioButton3;
-        private RadioButton radioButton4;
-        private RadioButton radioButton5;
-        private RadioButton radioButton6;
-        private ListBox listBox1;
-        private Label label5;
-        private Label label6;
+        private Panel panelSort;
+        private Panel panelFilter;
+        private RadioButton radioButtonNum;
+        private RadioButton radioButtonTime;
+        private RadioButton radioButtonAll;
+        private RadioButton radioButtonPark;
+        private RadioButton radioButtonQuit;
+        private ListBox listBoxCars;
+        private Label labelCarsCount;
+        private Label labelProfit;
     }
 }
